@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fomu — Forum Komunitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-0: #0a0810;
+      --bg-1: #100d1a;
+      --bg-2: #16122a;
+      --bg-3: #1e1836;
+      --bg-card: #13101f;
+      --border: #2a2245;
+      --border-glow: #6c3fff44;
+
+      --purple-1: #a855f7;
+      --purple-2: #7c3aed;
+      --purple-3: #6c3fff;
+      --purple-4: #4f1fb7;
+      --pink-1: #ec4899;
+      --pink-2: #db2777;
+      --indigo-1: #818cf8;
+
+      --grad-main: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+      --grad-bg: linear-gradient(135deg, #6c3fff22, #a855f711);
+      --grad-card: linear-gradient(145deg, #1a1530, #130f22);
+      --grad-btn: linear-gradient(135deg, #7c3aed, #a855f7);
+      --grad-btn-hover: linear-gradient(135deg, #6c2fdd, #9333ea);
+
+      --text-1: #f1eeff;
+      --text-2: #b8a9d9;
+      --text-3: #7a6a9e;
+      --text-4: #4a3d6e;
+
+      --glow-purple: 0 0 20px #a855f744, 0 0 60px #7c3aed22;
+      --glow-pink: 0 0 20px #ec489944;
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+
+      --sidebar-w: 260px;
+      --right-w: 300px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-0);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════ SCROLLBAR ═══════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-1); }
+    ::-webkit-scrollbar-thumb { background: var(--purple-4); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--purple-3); }
+
+    /* ═══════════ AUTH SCREEN ═══════════ */
+    #auth-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 30% 20%, #3a1a7a33 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, #7c3aed22 0%, transparent 50%),
+                  var(--bg-0);
+      position: relative;
+    }
+
+    .auth-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .auth-bg-orb.o1 { width: 400px; height: 400px; background: #6c3fff18; top: -100px; left: -100px; }
+    .auth-bg-orb.o2 { width: 500px; height: 500px; background: #a855f710; bottom: -150px; right: -100px; }
+    .auth-bg-orb.o3 { width: 300px; height: 300px; background: #ec489918; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    .auth-card {
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-card), 0 0 80px #7c3aed18;
+      z-index: 1;
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .auth-logo-icon {
+      width: 52px; height: 52px;
+      background: var(--grad-main);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: #fff;
+      box-shadow: var(--glow-purple);
+    }
+
+    .auth-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px; font-weight: 700;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .auth-tagline { color: var(--text-3); font-size: 14px; margin-bottom: 36px; }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 24px 0;
+      color: var(--text-4); font-size: 13px;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .btn-google {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 14px 24px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-1);
+      font-size: 15px; font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-google:hover {
+      background: var(--bg-card);
+      border-color: var(--purple-3);
+      box-shadow: 0 0 20px #7c3aed22;
+      transform: translateY(-1px);
+    }
+    .btn-google img { width: 20px; height: 20px; }
+
+    .auth-email-form { text-align: left; }
+    .auth-email-form h3 {
+      color: var(--text-2); font-size: 14px; font-weight: 500;
+      margin-bottom: 16px; text-align: center;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: var(--text-3); margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-1);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus {
+      border-color: var(--purple-3);
+      box-shadow: 0 0 0 3px #6c3fff22;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 24px;
+      background: var(--grad-btn);
+      border: none;
+      border-radius: var(--radius-md);
+      color: #fff;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #ffffff22, transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--glow-purple); }
+    .btn-primary:hover::after { opacity: 1; }
+    .btn-primary:active { transform: none; }
+
+    .auth-toggle { margin-top: 16px; font-size: 13px; color: var(--text-3); text-align: center; }
+    .auth-toggle a { color: var(--purple-1); cursor: pointer; text-decoration: none; }
+    .auth-toggle a:hover { text-decoration: underline; }
+
+    .auth-verify-msg {
+      display: none;
+      background: #7c3aed22;
+      border: 1px solid #7c3aed44;
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .auth-verify-msg.show { display: block; }
+
+    .auth-error {
+      background: #ef444422; border: 1px solid #ef444444;
+      border-radius: var(--radius-sm);
+      padding: 12px; font-size: 13px;
+      color: #f87171; margin-top: 12px;
+      display: none;
+    }
+    .auth-error.show { display: block; }
+
+    /* ═══════════ MAIN APP ═══════════ */
+    #app { display: none; }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 64px;
+      background: rgba(10, 8, 16, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 20px;
+      gap: 16px;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--grad-main);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 700; color: #fff;
+    }
+    .nav-logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-search {
+      flex: 1; max-width: 420px;
+      display: flex; align-items: center;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 8px 16px; gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .nav-search:focus-within {
+      border-color: var(--purple-3);
+      box-shadow: 0 0 0 3px #6c3fff18;
+    }
+    .nav-search i { color: var(--text-4); font-size: 14px; }
+    .nav-search input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text-1); font-size: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-search input::placeholder { color: var(--text-4); }
+
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+    .nav-btn {
+      width: 40px; height: 40px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-2); cursor: pointer;
+      transition: all 0.2s; position: relative;
+      font-size: 15px;
+    }
+    .nav-btn:hover {
+      background: var(--bg-3); border-color: var(--purple-3);
+      color: var(--purple-1);
+    }
+    .nav-btn .badge {
+      position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--pink-1);
+      border: 2px solid var(--bg-0);
+    }
+
+    .nav-user {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 6px 14px 6px 6px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .nav-user:hover { border-color: var(--purple-3); }
+    .nav-user-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 600; color: #fff;
+      overflow: hidden;
+    }
+    .nav-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-user-name { font-size: 13px; font-weight: 500; color: var(--text-2); }
+
+    .btn-new-post {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px;
+      background: var(--grad-btn);
+      border: none; border-radius: var(--radius-md);
+      color: #fff; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-new-post:hover { transform: translateY(-1px); box-shadow: var(--glow-purple); }
+
+    /* ─── LAYOUT ─── */
+    .app-layout {
+      display: flex;
+      padding-top: 64px;
+      min-height: 100vh;
+    }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: fixed;
+      top: 64px; left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 20px 12px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-0);
+    }
+
+    .sidebar-section { margin-bottom: 28px; }
+    .sidebar-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-4);
+      padding: 0 8px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-3);
+      font-size: 14px; font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      position: relative;
+    }
+    .sidebar-link i { width: 18px; text-align: center; font-size: 14px; }
+    .sidebar-link:hover { background: var(--bg-2); color: var(--text-1); }
+    .sidebar-link.active {
+      background: linear-gradient(135deg, #7c3aed18, #a855f708);
+      color: var(--purple-1);
+      border: 1px solid var(--border-glow);
+    }
+    .sidebar-link.active i { color: var(--purple-1); }
+    .sidebar-link .count {
+      margin-left: auto;
+      font-size: 11px; font-weight: 600;
+      background: var(--bg-3);
+      color: var(--text-3);
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+    }
+    .sidebar-link.active .count { background: var(--purple-4); color: var(--purple-1); }
+
+    .cat-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      margin-right: var(--right-w);
+      min-width: 0;
+      padding: 24px 28px;
+    }
+
+    /* ─── RIGHT SIDEBAR ─── */
+    .right-sidebar {
+      width: var(--right-w);
+      flex-shrink: 0;
+      position: fixed;
+      top: 64px; right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 20px 16px;
+      border-left: 1px solid var(--border);
+      background: var(--bg-0);
+    }
+
+    /* ─── FEED HEADER ─── */
+    .feed-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .feed-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+    }
+
+    .feed-filters {
+      display: flex; gap: 4px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .feed-filter {
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500;
+      color: var(--text-3);
+      cursor: pointer;
+      transition: all 0.18s;
+      border: none; background: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .feed-filter.active {
+      background: var(--grad-btn);
+      color: #fff;
+      box-shadow: 0 2px 8px #7c3aed44;
+    }
+    .feed-filter:hover:not(.active) { color: var(--text-1); }
+
+    /* ─── POST CARD ─── */
+    .post-card {
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+      transition: all 0.2s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--purple-3), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .post-card:hover { border-color: var(--border-glow); box-shadow: 0 4px 24px #7c3aed18; }
+    .post-card:hover::before { opacity: 1; }
+
+    .post-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .post-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; color: #fff;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .post-meta-top { flex: 1; min-width: 0; }
+    .post-author {
+      font-size: 14px; font-weight: 600; color: var(--text-1);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .post-author-badge {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; color: #fff;
+    }
+    .post-meta-sub {
+      font-size: 12px; color: var(--text-4);
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 2px;
+    }
+    .post-cat-badge {
+      font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: var(--radius-full);
+      background: var(--bg-3); border: 1px solid var(--border);
+    }
+
+    .post-pinned {
+      margin-left: auto;
+      font-size: 12px; color: var(--purple-1);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .post-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600;
+      color: var(--text-1);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .post-excerpt {
+      font-size: 13px; color: var(--text-3);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .post-tag {
+      font-size: 11px; font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: #7c3aed18;
+      border: 1px solid #7c3aed33;
+      color: var(--purple-1);
+    }
+
+    .post-img {
+      width: 100%; border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      max-height: 220px; object-fit: cover;
+    }
+
+    .post-footer {
+      display: flex; align-items: center; gap: 4px;
+      flex-wrap: wrap;
+    }
+    .post-action {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-4);
+      font-size: 13px; font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: none; background: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .post-action:hover { background: var(--bg-2); color: var(--text-2); }
+    .post-action.liked { color: #f43f5e; }
+    .post-action.liked i { color: #f43f5e; }
+    .post-action.bookmarked { color: var(--purple-1); }
+    .post-action i { font-size: 13px; }
+
+    .post-action-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+    .post-share-btn {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-4); font-size: 13px;
+      cursor: pointer; transition: all 0.18s;
+      border: none; background: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .post-share-btn:hover { color: var(--purple-1); background: var(--bg-2); }
+
+    /* ─── POST MODAL (Full Post View) ─── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(5, 3, 12, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+    .modal-overlay.show { display: flex; justify-content: center; }
+
+    .modal {
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      width: 100%; max-width: 720px;
+      height: fit-content;
+      position: relative;
+      padding: 32px;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      width: 36px; height: 36px;
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-3); cursor: pointer; font-size: 14px;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: var(--bg-card); color: var(--text-1); }
+
+    .modal-post-header { margin-bottom: 24px; }
+    .modal-post-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700;
+      color: var(--text-1); margin-bottom: 16px;
+      line-height: 1.3;
+    }
+    .modal-post-body {
+      font-size: 15px; color: var(--text-2);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .modal-post-body p { margin-bottom: 14px; }
+
+    .modal-actions {
+      display: flex; align-items: center; gap: 8px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .modal-section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600;
+      color: var(--text-1); margin-bottom: 16px;
+    }
+
+    /* ─── COMMENT BOX ─── */
+    .comment-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+    .comment-box:focus-within { border-color: var(--purple-3); }
+    .comment-box-top { display: flex; gap: 12px; }
+    .comment-input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text-1); font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      resize: none; min-height: 60px;
+      line-height: 1.6;
+    }
+    .comment-input::placeholder { color: var(--text-4); }
+    .comment-box-bottom {
+      display: flex; justify-content: flex-end;
+      margin-top: 10px; gap: 8px;
+    }
+    .btn-sm {
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.18s; border: none;
+    }
+    .btn-sm-primary { background: var(--grad-btn); color: #fff; }
+    .btn-sm-primary:hover { box-shadow: 0 2px 12px #7c3aed44; }
+    .btn-sm-ghost {
+      background: var(--bg-3); border: 1px solid var(--border);
+      color: var(--text-3);
+    }
+    .btn-sm-ghost:hover { color: var(--text-1); }
+
+    /* ─── COMMENT ─── */
+    .comment {
+      display: flex; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .comment-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #fff;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .comment-body { flex: 1; }
+    .comment-meta { font-size: 13px; color: var(--text-1); font-weight: 600; margin-bottom: 4px; }
+    .comment-meta span { color: var(--text-4); font-weight: 400; margin-left: 8px; font-size: 12px; }
+    .comment-text { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+    .comment-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .comment-action {
+      font-size: 12px; color: var(--text-4);
+      cursor: pointer; transition: color 0.2s;
+      background: none; border: none;
+      font-family: 'Inter', sans-serif;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .comment-action:hover { color: var(--purple-1); }
+    .comment-action.liked { color: #f43f5e; }
+
+    .comment-replies { margin-left: 44px; margin-top: 12px; border-left: 2px solid var(--border); padding-left: 16px; }
+
+    /* ─── NEW POST MODAL ─── */
+    .new-post-modal { max-width: 640px; }
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700;
+      margin-bottom: 24px;
+      background: var(--grad-main);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .new-post-title-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-1);
+      font-size: 16px; font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      outline: none; margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .new-post-title-input:focus { border-color: var(--purple-3); }
+    .new-post-title-input::placeholder { color: var(--text-4); font-weight: 400; }
+
+    .new-post-body-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-1);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .new-post-body-input:focus { border-color: var(--purple-3); }
+    .new-post-body-input::placeholder { color: var(--text-4); }
+
+    .new-post-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .new-post-select {
+      flex: 1; min-width: 140px;
+      padding: 10px 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-2);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      cursor: pointer;
+    }
+    .new-post-select:focus { border-color: var(--purple-3); }
+    .new-post-select option { background: var(--bg-2); }
+
+    .new-post-tags-input {
+      flex: 2; min-width: 160px;
+      padding: 10px 14px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-2);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .new-post-tags-input:focus { border-color: var(--purple-3); }
+    .new-post-tags-input::placeholder { color: var(--text-4); }
+
+    .new-post-toolbar {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .toolbar-btn {
+      width: 34px; height: 34px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-3); cursor: pointer; font-size: 13px;
+      transition: all 0.18s;
+    }
+    .toolbar-btn:hover { border-color: var(--purple-3); color: var(--purple-1); }
+    .toolbar-sep { width: 1px; height: 24px; background: var(--border); }
+
+    .new-post-footer { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+    .new-post-options { display: flex; gap: 8px; }
+    .new-post-opt {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text-3); cursor: pointer;
+    }
+    .new-post-opt input[type=checkbox] { accent-color: var(--purple-3); }
+
+    /* ─── PROFILE MODAL ─── */
+    .profile-banner {
+      height: 120px;
+      background: var(--grad-main);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      margin: -32px -32px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-banner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px);
+    }
+    .profile-avatar-wrap {
+      position: relative; margin: -30px 0 0 32px;
+      width: fit-content;
+    }
+    .profile-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff;
+      border: 4px solid var(--bg-1);
+      overflow: hidden;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-online-dot {
+      position: absolute; bottom: 4px; right: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #22c55e;
+      border: 3px solid var(--bg-1);
+    }
+
+    .profile-info { padding: 12px 0 24px; }
+    .profile-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--text-1); margin-bottom: 4px;
+    }
+    .profile-username { font-size: 14px; color: var(--text-4); margin-bottom: 8px; }
+    .profile-bio { font-size: 14px; color: var(--text-2); line-height: 1.6; margin-bottom: 16px; }
+    .profile-stats { display: flex; gap: 24px; margin-bottom: 20px; }
+    .profile-stat { text-align: center; }
+    .profile-stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-1); }
+    .profile-stat-label { font-size: 11px; color: var(--text-4); }
+    .profile-btns { display: flex; gap: 10px; }
+    .btn-follow {
+      padding: 9px 24px;
+      background: var(--grad-btn);
+      border: none; border-radius: var(--radius-md);
+      color: #fff; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-follow:hover { box-shadow: var(--glow-purple); }
+    .btn-msg {
+      padding: 9px 20px;
+      background: var(--bg-3); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-2); font-size: 13px; font-weight: 500;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-msg:hover { border-color: var(--purple-3); color: var(--purple-1); }
+
+    .profile-tabs {
+      display: flex; gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .profile-tab {
+      padding: 10px 20px;
+      font-size: 14px; font-weight: 500;
+      color: var(--text-4); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      background: none; border-left: none; border-right: none; border-top: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .profile-tab.active { color: var(--purple-1); border-bottom-color: var(--purple-1); }
+    .profile-tab:hover:not(.active) { color: var(--text-2); }
+
+    /* ─── NOTIFICATIONS MODAL ─── */
+    .notif-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      transition: background 0.2s; cursor: pointer;
+    }
+    .notif-item:hover { background: var(--bg-2); }
+    .notif-item.unread { background: #7c3aed0a; border-left: 3px solid var(--purple-3); }
+    .notif-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .notif-icon.like { background: #f43f5e22; color: #f43f5e; }
+    .notif-icon.comment { background: #7c3aed22; color: var(--purple-1); }
+    .notif-icon.follow { background: #22c55e22; color: #22c55e; }
+    .notif-icon.mention { background: #f59e0b22; color: #f59e0b; }
+    .notif-body { flex: 1; }
+    .notif-text { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+    .notif-text strong { color: var(--text-1); }
+    .notif-time { font-size: 11px; color: var(--text-4); margin-top: 4px; }
+    .notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple-1); margin-top: 4px; flex-shrink: 0; }
+
+    /* ─── WIDGET CARDS (Right Sidebar) ─── */
+    .widget-card {
+      background: var(--grad-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .widget-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 700;
+      color: var(--text-1); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .widget-title i { color: var(--purple-1); }
+
+    .trend-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .trend-item:last-child { border-bottom: none; }
+    .trend-item:hover .trend-tag { color: var(--purple-1); }
+    .trend-num { font-size: 14px; font-weight: 700; color: var(--text-4); width: 20px; text-align: center; }
+    .trend-info { flex: 1; }
+    .trend-tag { font-size: 13px; font-weight: 600; color: var(--text-1); }
+    .trend-count { font-size: 11px; color: var(--text-4); margin-top: 2px; }
+    .trend-up { color: #22c55e; font-size: 11px; }
+
+    .user-suggest {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+    }
+    .user-sug-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--grad-main);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .user-sug-info { flex: 1; }
+    .user-sug-name { font-size: 13px; font-weight: 600; color: var(--text-1); }
+    .user-sug-handle { font-size: 12px; color: var(--text-4); }
+    .btn-follow-sm {
+      padding: 5px 12px;
+      background: var(--bg-3); border: 1px solid var(--purple-4);
+      border-radius: var(--radius-full);
+      font-size: 12px; font-weight: 600; color: var(--purple-1);
+      cursor: pointer; transition: all 0.18s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-follow-sm:hover { background: var(--purple-4); color: #fff; }
+    .btn-follow-sm.following { background: var(--purple-4); color: #fff; border-color: var(--purple-4); }
+
+    /* ─── TOAST ─── */
+    .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 999; display: flex; flex-direction: column-reverse; gap: 10px; }
+    .toast {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 13px; color: var(--text-2);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      animation: toastIn 0.3s ease;
+      border-left: 3px solid var(--purple-3);
+      max-width: 300px;
+    }
+    .toast.success { border-left-color: #22c55e; }
+    .toast.error { border-left-color: #f43f5e; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ─── LOADING ─── */
+    .loading {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 200px; gap: 16px;
+      color: var(--text-4);
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--purple-3);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      text-align: center; padding: 48px 20px;
+      color: var(--text-4);
+    }
+    .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+    .empty-state h3 { font-size: 16px; font-weight: 600; color: var(--text-3); margin-bottom: 8px; }
+    .empty-state p { font-size: 13px; }
+
+    /* ─── USER DROPDOWN ─── */
+    .user-dropdown {
+      position: fixed; z-index: 150;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      display: none;
+      animation: dropIn 0.18s ease;
+    }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    .user-dropdown.show { display: block; }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-2); font-size: 13px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .dropdown-item:hover { background: var(--bg-2); color: var(--text-1); }
+    .dropdown-item i { width: 16px; text-align: center; }
+    .dropdown-item.danger { color: #f43f5e; }
+    .dropdown-item.danger:hover { background: #f43f5e15; }
+    .dropdown-sep { height: 1px; background: var(--border); margin: 6px 0; }
+
+    /* ─── SEARCH MODAL ─── */
+    .search-modal { max-width: 600px; }
+    .search-modal-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-2);
+      border: 1px solid var(--purple-3);
+      border-radius: var(--radius-md);
+      color: var(--text-1);
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      outline: none; margin-bottom: 20px;
+      box-shadow: 0 0 0 3px #7c3aed22;
+    }
+    .search-results { max-height: 400px; overflow-y: auto; }
+    .search-result-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer; transition: background 0.18s;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--bg-2); }
+    .search-result-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--bg-3); flex-shrink: 0; }
+    .search-result-title { font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 4px; }
+    .search-result-meta { font-size: 12px; color: var(--text-4); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1200px) { .right-sidebar { display: none; } .main-content { margin-right: 0; } }
+    @media (max-width: 820px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+    @media (max-width: 600px) {
+      .main-content { padding: 16px; }
+      .modal { padding: 20px; }
+      .auth-card { padding: 32px 20px; }
+    }
+
+    /* ─── MISC ─── */
+    .flex-center { display: flex; align-items: center; justify-content: center; }
+    .text-gradient { background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-1); box-shadow: 0 0 8px var(--purple-1); }
+    .hidden { display: none !important; }
+    
+    /* ─── CATEGORIES PAGE ─── */
+    .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .cat-card {
+      background: var(--grad-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .cat-card:hover { border-color: var(--border-glow); transform: translateY(-2px); box-shadow: 0 8px 24px #7c3aed18; }
+    .cat-card-icon { font-size: 28px; margin-bottom: 10px; }
+    .cat-card-name { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--text-1); margin-bottom: 4px; }
+    .cat-card-desc { font-size: 12px; color: var(--text-4); margin-bottom: 10px; }
+    .cat-card-meta { display: flex; gap: 10px; font-size: 11px; color: var(--text-3); }
+
+    /* ─── SETTINGS MODAL ─── */
+    .settings-tabs { display: flex; gap: 4px; margin-bottom: 24px; flex-wrap: wrap; }
+    .settings-tab {
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 500;
+      color: var(--text-3); cursor: pointer;
+      background: none; border: 1px solid transparent;
+      font-family: 'Inter', sans-serif; transition: all 0.18s;
+    }
+    .settings-tab.active { background: var(--bg-3); border-color: var(--border); color: var(--text-1); }
+    .settings-tab:hover:not(.active) { color: var(--text-1); }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .settings-row-info h4 { font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 3px; }
+    .settings-row-info p { font-size: 12px; color: var(--text-4); }
+    .toggle { position: relative; width: 44px; height: 24px; }
+    .toggle input { display: none; }
+    .toggle-track { position: absolute; inset: 0; background: var(--bg-3); border-radius: 12px; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s; }
+    .toggle input:checked + .toggle-track { background: var(--purple-3); border-color: var(--purple-3); }
+    .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-4); transition: all 0.2s; pointer-events: none; }
+    .toggle input:checked ~ .toggle-thumb { transform: translateX(20px); background: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     AUTH SCREEN
+═══════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-bg-orb o1"></div>
+  <div class="auth-bg-orb o2"></div>
+  <div class="auth-bg-orb o3"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">F</div>
+      <div class="auth-logo-text">Fomu</div>
+    </div>
+    <p class="auth-tagline">Forum komunitas terbuka untuk semua topik</p>
+
+    <button class="btn-google" id="btn-google-auth">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+      Masuk dengan Google
+    </button>
+
+    <div class="auth-divider">atau</div>
+
+    <div class="auth-email-form" id="login-form">
+      <h3 id="email-form-title">Masuk dengan Email</h3>
+
+      <div class="form-group" id="name-group" style="display:none">
+        <label>Nama Lengkap</label>
+        <input type="text" id="input-name" placeholder="Nama kamu" />
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="input-email" placeholder="kamu@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="input-password" placeholder="Min. 6 karakter" />
+      </div>
+
+      <div class="auth-error" id="auth-error-msg"></div>
+      <div class="auth-verify-msg" id="auth-verify-msg">
+        <i class="fa fa-envelope" style="color:var(--purple-1);margin-right:8px"></i>
+        Email verifikasi telah dikirim ke <strong id="verify-email-text"></strong>. Silakan cek inbox & spam kamu, lalu klik link verifikasi sebelum login.
+      </div>
+
+      <button class="btn-primary" id="btn-email-auth" style="margin-top:16px">Masuk</button>
+
+      <div class="auth-toggle">
+        <span id="auth-toggle-text">Belum punya akun?</span>
+        <a id="auth-mode-toggle"> Daftar sekarang</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      <div class="nav-logo-icon">F</div>
+      <span class="nav-logo-text">Fomu</span>
+    </a>
+
+    <div class="nav-search">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Cari diskusi, topik, pengguna..." id="nav-search-input" onclick="openSearchModal()" readonly />
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" title="Notifikasi" onclick="openNotifModal()">
+        <i class="fa fa-bell"></i>
+        <span class="badge" id="notif-badge" style="display:none"></span>
+      </button>
+      <button class="btn-new-post" onclick="openNewPostModal()">
+        <i class="fa fa-plus"></i> Buat Post
+      </button>
+      <div class="nav-user" id="nav-user-btn" onclick="toggleUserDropdown()">
+        <div class="nav-user-avatar" id="nav-user-avatar">U</div>
+        <span class="nav-user-name" id="nav-user-name">User</span>
+        <i class="fa fa-chevron-down" style="font-size:10px;color:var(--text-4);margin-left:4px"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- USER DROPDOWN -->
+  <div class="user-dropdown" id="user-dropdown">
+    <div class="dropdown-item" onclick="openProfileModal()"><i class="fa fa-user"></i> Profil Saya</div>
+    <div class="dropdown-item" onclick="showPage('bookmarks')"><i class="fa fa-bookmark"></i> Tersimpan</div>
+    <div class="dropdown-item" onclick="openSettingsModal()"><i class="fa fa-gear"></i> Pengaturan</div>
+    <div class="dropdown-sep"></div>
+    <div class="dropdown-item danger" onclick="signOut()"><i class="fa fa-sign-out"></i> Keluar</div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu</div>
+        <a class="sidebar-link active" id="nav-home" onclick="showPage('home')"><i class="fa fa-house"></i> Beranda <span class="count" id="new-posts-count">0</span></a>
+        <a class="sidebar-link" id="nav-trending" onclick="showPage('trending')"><i class="fa fa-fire"></i> Trending</a>
+        <a class="sidebar-link" id="nav-categories" onclick="showPage('categories')"><i class="fa fa-grid-2"></i> Kategori</a>
+        <a class="sidebar-link" id="nav-bookmarks" onclick="showPage('bookmarks')"><i class="fa fa-bookmark"></i> Tersimpan</a>
+        <a class="sidebar-link" id="nav-following" onclick="showPage('following')"><i class="fa fa-user-group"></i> Following</a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Kategori Populer</div>
+        <a class="sidebar-link" onclick="filterByCategory('Teknologi')"><span class="cat-dot" style="background:#818cf8"></span> Teknologi <span class="count" id="cat-count-Teknologi">0</span></a>
+        <a class="sidebar-link" onclick="filterByCategory('Gaming')"><span class="cat-dot" style="background:#a855f7"></span> Gaming <span class="count" id="cat-count-Gaming">0</span></a>
+        <a class="sidebar-link" onclick="filterByCategory('Olahraga')"><span class="cat-dot" style="background:#22c55e"></span> Olahraga <span class="count" id="cat-count-Olahraga">0</span></a>
+        <a class="sidebar-link" onclick="filterByCategory('Hiburan')"><span class="cat-dot" style="background:#f59e0b"></span> Hiburan <span class="count" id="cat-count-Hiburan">0</span></a>
+        <a class="sidebar-link" onclick="filterByCategory('Berita')"><span class="cat-dot" style="background:#ec4899"></span> Berita <span class="count" id="cat-count-Berita">0</span></a>
+        <a class="sidebar-link" onclick="filterByCategory('Sains')"><span class="cat-dot" style="background:#06b6d4"></span> Sains <span class="count" id="cat-count-Sains">0</span></a>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Akun</div>
+        <a class="sidebar-link" onclick="openProfileModal()"><i class="fa fa-user"></i> Profil</a>
+        <a class="sidebar-link" onclick="openSettingsModal()"><i class="fa fa-gear"></i> Pengaturan</a>
+        <a class="sidebar-link" onclick="signOut()"><i class="fa fa-sign-out" style="color:#f43f5e"></i> <span style="color:#f43f5e">Keluar</span></a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+      <!-- HOME PAGE -->
+      <div id="page-home">
+        <div class="feed-header">
+          <h1 id="feed-title">Beranda</h1>
+          <div style="display:flex;gap:8px">
+            <button class="nav-btn" title="Refresh" onclick="loadPosts()" style="font-size:13px"><i class="fa fa-rotate-right"></i></button>
+          </div>
+        </div>
+
+        <div class="feed-filters">
+          <button class="feed-filter active" id="filter-all" onclick="setFilter('all')">Semua</button>
+          <button class="feed-filter" id="filter-latest" onclick="setFilter('latest')">Terbaru</button>
+          <button class="feed-filter" id="filter-popular" onclick="setFilter('popular')">Populer</button>
+          <button class="feed-filter" id="filter-following" onclick="setFilter('following')">Following</button>
+        </div>
+
+        <div id="posts-container">
+          <div class="loading"><div class="spinner"></div><span>Memuat diskusi...</span></div>
+        </div>
+      </div>
+
+      <!-- TRENDING PAGE -->
+      <div id="page-trending" class="hidden">
+        <div class="feed-header"><h1>🔥 Trending</h1></div>
+        <div id="trending-container"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- CATEGORIES PAGE -->
+      <div id="page-categories" class="hidden">
+        <div class="feed-header"><h1>📂 Kategori</h1></div>
+        <div class="categories-grid" id="categories-grid"></div>
+        <div id="category-posts-container"></div>
+      </div>
+
+      <!-- BOOKMARKS PAGE -->
+      <div id="page-bookmarks" class="hidden">
+        <div class="feed-header"><h1>🔖 Tersimpan</h1></div>
+        <div id="bookmarks-container"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+
+      <!-- FOLLOWING PAGE -->
+      <div id="page-following" class="hidden">
+        <div class="feed-header"><h1>👥 Following</h1></div>
+        <div id="following-container"><div class="loading"><div class="spinner"></div></div></div>
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <div class="widget-card">
+        <div class="widget-title"><i class="fa fa-fire"></i> Trending Topik</div>
+        <div id="trending-tags-widget">
+          <div class="loading" style="min-height:80px;"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+        </div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-title"><i class="fa fa-user-plus"></i> Orang yang Mungkin Dikenal</div>
+        <div id="suggested-users-widget">
+          <div class="loading" style="min-height:80px;"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+        </div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-title"><i class="fa fa-chart-bar"></i> Statistik Kamu</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="my-stats">
+          <div style="background:var(--bg-2);border-radius:var(--radius-sm);padding:12px;text-align:center">
+            <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700;color:var(--purple-1)" id="stat-posts">0</div>
+            <div style="font-size:11px;color:var(--text-4)">Post</div>
+          </div>
+          <div style="background:var(--bg-2);border-radius:var(--radius-sm);padding:12px;text-align:center">
+            <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700;color:var(--pink-1)" id="stat-likes">0</div>
+            <div style="font-size:11px;color:var(--text-4)">Likes</div>
+          </div>
+          <div style="background:var(--bg-2);border-radius:var(--radius-sm);padding:12px;text-align:center">
+            <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700;color:var(--indigo-1)" id="stat-comments">0</div>
+            <div style="font-size:11px;color:var(--text-4)">Komentar</div>
+          </div>
+          <div style="background:var(--bg-2);border-radius:var(--radius-sm);padding:12px;text-align:center">
+            <div style="font-family:'Space Grotesk';font-size:22px;font-weight:700;color:#22c55e" id="stat-followers">0</div>
+            <div style="font-size:11px;color:var(--text-4)">Followers</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- POST DETAIL MODAL -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal" style="max-width:740px">
+    <button class="modal-close" onclick="closeModal('post-modal')"><i class="fa fa-times"></i></button>
+    <div id="post-modal-content"></div>
+  </div>
+</div>
+
+<!-- NEW POST MODAL -->
+<div class="modal-overlay" id="new-post-modal">
+  <div class="modal new-post-modal">
+    <button class="modal-close" onclick="closeModal('new-post-modal')"><i class="fa fa-times"></i></button>
+    <div class="modal-title">✍️ Buat Diskusi Baru</div>
+
+    <input class="new-post-title-input" id="np-title" placeholder="Judul diskusi yang menarik..." />
+
+    <div class="new-post-toolbar">
+      <button class="toolbar-btn" title="Bold" onclick="insertMarkdown('**','**')"><i class="fa fa-bold"></i></button>
+      <button class="toolbar-btn" title="Italic" onclick="insertMarkdown('_','_')"><i class="fa fa-italic"></i></button>
+      <button class="toolbar-btn" title="Code" onclick="insertMarkdown('`','`')"><i class="fa fa-code"></i></button>
+      <button class="toolbar-btn" title="Link" onclick="insertMarkdown('[teks](',')') "><i class="fa fa-link"></i></button>
+      <div class="toolbar-sep"></div>
+      <button class="toolbar-btn" title="Quote" onclick="insertMarkdown('> ','')"><i class="fa fa-quote-left"></i></button>
+      <button class="toolbar-btn" title="List" onclick="insertMarkdown('- ','')"><i class="fa fa-list"></i></button>
+      <div class="toolbar-sep"></div>
+      <button class="toolbar-btn" title="Upload Gambar"><i class="fa fa-image"></i></button>
+    </div>
+
+    <textarea class="new-post-body-input" id="np-body" placeholder="Tuliskan isi diskusi kamu di sini..."></textarea>
+
+    <div class="new-post-row">
+      <select class="new-post-select" id="np-category">
+        <option value="">Pilih Kategori</option>
+        <option value="Teknologi">💻 Teknologi</option>
+        <option value="Gaming">🎮 Gaming</option>
+        <option value="Olahraga">⚽ Olahraga</option>
+        <option value="Hiburan">🎬 Hiburan</option>
+        <option value="Berita">📰 Berita</option>
+        <option value="Sains">🔬 Sains</option>
+        <option value="Musik">🎵 Musik</option>
+        <option value="Kuliner">🍜 Kuliner</option>
+        <option value="Travel">✈️ Travel</option>
+        <option value="Umum">💬 Umum</option>
+      </select>
+      <input class="new-post-tags-input" id="np-tags" placeholder="Tag: react, tips, diskusi (pisah koma)" />
+    </div>
+
+    <div class="new-post-footer">
+      <div class="new-post-options">
+        <label class="new-post-opt"><input type="checkbox" id="np-nsfw" /> <span>NSFW</span></label>
+        <label class="new-post-opt"><input type="checkbox" id="np-pin" /> <span>Pinned</span></label>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('new-post-modal')">Batal</button>
+        <button class="btn-sm btn-sm-primary" onclick="submitPost()">Posting 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS MODAL -->
+<div class="modal-overlay" id="notif-modal">
+  <div class="modal" style="max-width:500px">
+    <button class="modal-close" onclick="closeModal('notif-modal')"><i class="fa fa-times"></i></button>
+    <div class="modal-title">🔔 Notifikasi</div>
+    <div id="notif-list"></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal" style="max-width:600px;padding:0;overflow:hidden">
+    <button class="modal-close" onclick="closeModal('profile-modal')" style="top:16px;right:16px;z-index:10"><i class="fa fa-times"></i></button>
+    <div id="profile-modal-content"></div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal('settings-modal')"><i class="fa fa-times"></i></button>
+    <div class="modal-title">⚙️ Pengaturan</div>
+    <div class="settings-tabs">
+      <button class="settings-tab active" onclick="setSettingsTab('account')">Akun</button>
+      <button class="settings-tab" onclick="setSettingsTab('privacy')">Privasi</button>
+      <button class="settings-tab" onclick="setSettingsTab('notif')">Notifikasi</button>
+      <button class="settings-tab" onclick="setSettingsTab('appearance')">Tampilan</button>
+    </div>
+    <div id="settings-content"></div>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-overlay" id="search-modal">
+  <div class="modal search-modal">
+    <button class="modal-close" onclick="closeModal('search-modal')"><i class="fa fa-times"></i></button>
+    <input class="search-modal-input" id="search-input" placeholder="Cari diskusi, orang, topik..." oninput="doSearch()" autofocus />
+    <div id="search-results"><div class="empty-state"><i class="fa fa-search"></i><h3>Mulai mengetik untuk mencari</h3></div></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FIREBASE + APP LOGIC
+═══════════════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut as fbSignOut, updateProfile } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { getDatabase, ref, push, set, get, onValue, update, remove, query, orderByChild, limitToLast, startAt, endAt, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+// ─── CONFIG ───
+const firebaseConfig = {
+  apiKey: "AIzaSyAKc2D_DDvIFvf1UR_IXeh4ilCXT4XDYSQ",
+  authDomain: "fomu-44de4.firebaseapp.com",
+  databaseURL: "https://fomu-44de4-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "fomu-44de4",
+  storageBucket: "fomu-44de4.firebasestorage.app",
+  messagingSenderId: "462529676335",
+  appId: "1:462529676335:web:a5b11dfdd3e0f484c4b2da"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const gProvider = new GoogleAuthProvider();
+
+// ─── STATE ───
+let currentUser = null;
+let currentFilter = 'all';
+let allPosts = {};
+let userProfile = {};
+let followingList = {};
+let bookmarksList = {};
+let notifList = [];
+let isSignUp = false;
+let currentPage = 'home';
+let categoryFilter = null;
+
+// ─── HELPERS ───
+function toast(msg, type = 'default') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fa ${type==='success'?'fa-check-circle':type==='error'?'fa-circle-xmark':'fa-circle-info'}" style="color:${type==='success'?'#22c55e':type==='error'?'#f43f5e':'var(--purple-1)'}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function timeAgo(ts) {
+  if (!ts) return '';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if (s < 60) return `${s}d lalu`;
+  if (s < 3600) return `${Math.floor(s/60)}m lalu`;
+  if (s < 86400) return `${Math.floor(s/3600)}j lalu`;
+  return `${Math.floor(s/86400)}h lalu`;
+}
+
+function initials(name) {
+  if (!name) return 'U';
+  return name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+}
+
+function avatarHtml(user, size=38) {
+  if (user?.photoURL) return `<img src="${user.photoURL}" alt="${user.displayName}" />`;
+  return `<span style="font-size:${size*0.37}px">${initials(user?.displayName||user?.name||'U')}</span>`;
+}
+
+function getCatColor(cat) {
+  const map = { Teknologi:'#818cf8', Gaming:'#a855f7', Olahraga:'#22c55e', Hiburan:'#f59e0b', Berita:'#ec4899', Sains:'#06b6d4', Musik:'#f97316', Kuliner:'#ef4444', Travel:'#14b8a6', Umum:'#8b5cf6' };
+  return map[cat] || '#7c3aed';
+}
+
+function getCatEmoji(cat) {
+  const map = { Teknologi:'💻', Gaming:'🎮', Olahraga:'⚽', Hiburan:'🎬', Berita:'📰', Sains:'🔬', Musik:'🎵', Kuliner:'🍜', Travel:'✈️', Umum:'💬' };
+  return map[cat] || '💬';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+function openSearchModal() {
+  document.getElementById('search-modal').classList.add('show');
+  setTimeout(() => document.getElementById('search-input').focus(), 100);
+}
+window.openSearchModal = openSearchModal;
+
+window.closeModal = closeModal;
+
+// ─── AUTH STATE ───
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    currentUser = user;
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    updateNavUser();
+    await ensureUserProfile(user);
+    loadApp();
+  } else {
+    currentUser = null;
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+  }
+});
+
+async function ensureUserProfile(user) {
+  const uRef = ref(db, `users/${user.uid}`);
+  const snap = await get(uRef);
+  if (!snap.exists()) {
+    await set(uRef, {
+      uid: user.uid,
+      displayName: user.displayName || 'Fomuers',
+      photoURL: user.photoURL || '',
+      email: user.email,
+      bio: 'Halo! Saya pengguna baru Fomu.',
+      joinedAt: Date.now(),
+      following: 0, followers: 0, postCount: 0, likesReceived: 0, commentsCount: 0,
+    });
+  }
+  const s = await get(uRef);
+  userProfile = s.val() || {};
+
+  // load following
+  const fSnap = await get(ref(db, `following/${user.uid}`));
+  followingList = fSnap.val() || {};
+
+  // load bookmarks
+  const bSnap = await get(ref(db, `bookmarks/${user.uid}`));
+  bookmarksList = bSnap.val() || {};
+}
+
+function updateNavUser() {
+  const u = currentUser;
+  if (!u) return;
+  const nav = document.getElementById('nav-user-name');
+  nav.textContent = (u.displayName || 'User').split(' ')[0];
+  const av = document.getElementById('nav-user-avatar');
+  av.innerHTML = u.photoURL ? `<img src="${u.photoURL}" />` : initials(u.displayName || 'U');
+}
+
+// ─── GOOGLE AUTH ───
+document.getElementById('btn-google-auth').addEventListener('click', async () => {
+  try {
+    await signInWithPopup(auth, gProvider);
+    toast('Selamat datang di Fomu! 🎉', 'success');
+  } catch(e) {
+    showAuthError(e.message);
+  }
+});
+
+// ─── EMAIL AUTH ───
+let emailMode = 'login';
+document.getElementById('auth-mode-toggle').addEventListener('click', () => {
+  emailMode = emailMode === 'login' ? 'register' : 'login';
+  isSignUp = emailMode === 'register';
+  document.getElementById('email-form-title').textContent = isSignUp ? 'Daftar dengan Email' : 'Masuk dengan Email';
+  document.getElementById('btn-email-auth').textContent = isSignUp ? 'Daftar' : 'Masuk';
+  document.getElementById('auth-toggle-text').textContent = isSignUp ? 'Sudah punya akun?' : 'Belum punya akun?';
+  document.getElementById('auth-mode-toggle').textContent = isSignUp ? ' Masuk sekarang' : ' Daftar sekarang';
+  document.getElementById('name-group').style.display = isSignUp ? 'block' : 'none';
+  document.getElementById('auth-verify-msg').classList.remove('show');
+  hideAuthError();
+});
+
+document.getElementById('btn-email-auth').addEventListener('click', async () => {
+  const email = document.getElementById('input-email').value.trim();
+  const pass = document.getElementById('input-password').value;
+  const name = document.getElementById('input-name').value.trim();
+  if (!email || !pass) { showAuthError('Lengkapi semua field.'); return; }
+  try {
+    if (isSignUp) {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, { displayName: name || 'Fomuers' });
+      await sendEmailVerification(cred.user);
+      document.getElementById('verify-email-text').textContent = email;
+      document.getElementById('auth-verify-msg').classList.add('show');
+      await fbSignOut(auth);
+      toast('Email verifikasi dikirim! Cek inbox kamu.', 'success');
+    } else {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (!cred.user.emailVerified) {
+        await fbSignOut(auth);
+        showAuthError('Email belum diverifikasi. Cek inbox kamu.');
+        return;
+      }
+      toast('Selamat datang kembali! 👋', 'success');
+    }
+  } catch(e) {
+    const msgs = {
+      'auth/email-already-in-use': 'Email sudah digunakan.',
+      'auth/wrong-password': 'Password salah.',
+      'auth/user-not-found': 'Email tidak terdaftar.',
+      'auth/weak-password': 'Password minimal 6 karakter.',
+      'auth/invalid-email': 'Format email tidak valid.',
+    };
+    showAuthError(msgs[e.code] || e.message);
+  }
+});
+
+function showAuthError(msg) {
+  const el = document.getElementById('auth-error-msg');
+  el.textContent = msg; el.classList.add('show');
+}
+function hideAuthError() {
+  document.getElementById('auth-error-msg').classList.remove('show');
+}
+
+// ─── SIGN OUT ───
+window.signOut = async () => {
+  await fbSignOut(auth);
+  document.getElementById('user-dropdown').classList.remove('show');
+  toast('Sampai jumpa! 👋');
+};
+
+// ─── LOAD APP ───
+function loadApp() {
+  loadPosts();
+  loadTrendingTags();
+  loadSuggestedUsers();
+  loadMyStats();
+  loadNotifications();
+}
+
+// ─── POSTS ───
+window.loadPosts = function() {
+  const container = document.getElementById('posts-container');
+  container.innerHTML = `<div class="loading"><div class="spinner"></div><span>Memuat diskusi...</span></div>`;
+  const postsRef = query(ref(db, 'posts'), orderByChild('createdAt'), limitToLast(50));
+  onValue(postsRef, snap => {
+    allPosts = {};
+    if (snap.exists()) {
+      snap.forEach(c => { allPosts[c.key] = { id: c.key, ...c.val() }; });
+    }
+    renderPosts();
+    updateCatCounts();
+    updateNewPostsCount();
+  });
+};
+
+function renderPosts() {
+  const container = document.getElementById('posts-container');
+  let posts = Object.values(allPosts).reverse();
+
+  if (currentFilter === 'latest') posts.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  if (currentFilter === 'popular') posts.sort((a,b) => ((b.likes||0)+(b.comments||0)*2) - ((a.likes||0)+(a.comments||0)*2));
+  if (currentFilter === 'following') posts = posts.filter(p => followingList[p.authorId]);
+  if (categoryFilter) posts = posts.filter(p => p.category === categoryFilter);
+
+  if (posts.length === 0) {
+    container.innerHTML = `<div class="empty-state"><i class="fa fa-comments"></i><h3>Belum ada diskusi</h3><p>Jadilah yang pertama membuat post!</p></div>`;
+    return;
+  }
+  container.innerHTML = posts.map(p => renderPostCard(p)).join('');
+}
+
+function renderPostCard(p) {
+  const liked = p.likedBy && p.likedBy[currentUser?.uid];
+  const bookmarked = bookmarksList[p.id];
+  const tags = p.tags ? p.tags.split(',').map(t=>t.trim()).filter(Boolean) : [];
+  const catColor = getCatColor(p.category);
+  const catEmoji = getCatEmoji(p.category);
+
+  return `
+  <div class="post-card" onclick="openPostModal('${p.id}')">
+    <div class="post-header">
+      <div class="post-avatar">${p.authorPhoto ? `<img src="${p.authorPhoto}" />` : `<span>${initials(p.authorName)}</span>`}</div>
+      <div class="post-meta-top">
+        <div class="post-author">${p.authorName||'Anonymous'}
+          ${p.authorBadge ? `<span class="post-author-badge"><i class="fa fa-check" style="font-size:7px"></i></span>` : ''}
+        </div>
+        <div class="post-meta-sub">
+          <span>${timeAgo(p.createdAt)}</span>
+          ${p.category ? `<span>·</span><span class="post-cat-badge" style="color:${catColor};border-color:${catColor}33">${catEmoji} ${p.category}</span>` : ''}
+        </div>
+      </div>
+      ${p.pinned ? `<div class="post-pinned"><i class="fa fa-thumbtack"></i> Pinned</div>` : ''}
+    </div>
+    <div class="post-title">${p.title||'Tanpa Judul'}</div>
+    ${p.body ? `<div class="post-excerpt">${p.body}</div>` : ''}
+    ${tags.length > 0 ? `<div class="post-tags">${tags.map(t=>`<span class="post-tag">#${t}</span>`).join('')}</div>` : ''}
+    <div class="post-footer" onclick="event.stopPropagation()">
+      <button class="post-action ${liked?'liked':''}" onclick="toggleLike('${p.id}')">
+        <i class="fa${liked?' fa-heart':'-regular fa-heart'}"></i> ${p.likes||0}
+      </button>
+      <button class="post-action" onclick="openPostModal('${p.id}')">
+        <i class="fa-regular fa-comment"></i> ${p.comments||0}
+      </button>
+      <div class="post-action-sep"></div>
+      <button class="post-action ${bookmarked?'bookmarked':''}" onclick="toggleBookmark('${p.id}')">
+        <i class="fa${bookmarked?' fa-bookmark':'-regular fa-bookmark'}"></i>
+      </button>
+      <button class="post-action" onclick="sharePost('${p.id}','${(p.title||'').replace(/'/g,'\\\'')}')" title="Bagikan">
+        <i class="fa fa-share-nodes"></i>
+      </button>
+      ${p.authorId === currentUser?.uid ? `<button class="post-action" onclick="deletePost('${p.id}')" style="color:#f43f5e"><i class="fa fa-trash"></i></button>` : ''}
+    </div>
+  </div>`;
+}
+
+// ─── LIKE ───
+window.toggleLike = async function(postId) {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const post = allPosts[postId];
+  if (!post) return;
+  const liked = post.likedBy && post.likedBy[uid];
+  const updates = {};
+  updates[`posts/${postId}/likedBy/${uid}`] = liked ? null : true;
+  updates[`posts/${postId}/likes`] = (post.likes||0) + (liked ? -1 : 1);
+  await update(ref(db), updates);
+  if (!liked && post.authorId !== uid) {
+    await addNotification(post.authorId, { type:'like', fromUid: uid, fromName: currentUser.displayName, postId, postTitle: post.title });
+  }
+  toast(liked ? 'Like dibatalkan' : '❤️ Kamu menyukai post ini!', liked ? 'default' : 'success');
+};
+
+// ─── BOOKMARK ───
+window.toggleBookmark = async function(postId) {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const isBookmarked = bookmarksList[postId];
+  if (isBookmarked) {
+    delete bookmarksList[postId];
+    await remove(ref(db, `bookmarks/${uid}/${postId}`));
+    toast('Dihapus dari tersimpan');
+  } else {
+    bookmarksList[postId] = true;
+    await set(ref(db, `bookmarks/${uid}/${postId}`), { savedAt: Date.now() });
+    toast('🔖 Disimpan!', 'success');
+  }
+  renderPosts();
+};
+
+// ─── SHARE ───
+window.sharePost = function(postId, title) {
+  const url = `${location.origin}${location.pathname}#post-${postId}`;
+  if (navigator.share) {
+    navigator.share({ title: `Fomu: ${title}`, url });
+  } else {
+    navigator.clipboard.writeText(url);
+    toast('🔗 Link disalin!', 'success');
+  }
+};
+
+// ─── DELETE POST ───
+window.deletePost = async function(postId) {
+  if (!confirm('Hapus post ini?')) return;
+  await remove(ref(db, `posts/${postId}`));
+  toast('Post dihapus', 'success');
+};
+
+// ─── OPEN POST MODAL ───
+window.openPostModal = async function(postId) {
+  const modal = document.getElementById('post-modal');
+  const content = document.getElementById('post-modal-content');
+  modal.classList.add('show');
+  content.innerHTML = `<div class="loading"><div class="spinner"></div></div>`;
+
+  const snap = await get(ref(db, `posts/${postId}`));
+  if (!snap.exists()) { content.innerHTML = '<p>Post tidak ditemukan.</p>'; return; }
+  const p = { id: postId, ...snap.val() };
+  const liked = p.likedBy && p.likedBy[currentUser?.uid];
+  const bookmarked = bookmarksList[postId];
+  const tags = p.tags ? p.tags.split(',').map(t=>t.trim()).filter(Boolean) : [];
+
+  content.innerHTML = `
+    <div class="modal-post-header">
+      <div class="post-header" style="margin-bottom:12px">
+        <div class="post-avatar" style="width:44px;height:44px">${p.authorPhoto ? `<img src="${p.authorPhoto}" />` : `<span>${initials(p.authorName)}</span>`}</div>
+        <div class="post-meta-top">
+          <div class="post-author" style="font-size:15px">${p.authorName||'Anonymous'}</div>
+          <div class="post-meta-sub">${timeAgo(p.createdAt)} ${p.category?`· <span class="post-cat-badge" style="color:${getCatColor(p.category)};border-color:${getCatColor(p.category)}33">${getCatEmoji(p.category)} ${p.category}</span>`:''}</div>
+        </div>
+      </div>
+      <div class="modal-post-title">${p.title||'Tanpa Judul'}</div>
+      ${tags.length>0?`<div class="post-tags" style="margin-bottom:16px">${tags.map(t=>`<span class="post-tag">#${t}</span>`).join('')}</div>`:''}
+    </div>
+    <div class="modal-post-body"><p>${(p.body||'').replace(/\n/g,'</p><p>')}</p></div>
+    <div class="modal-actions">
+      <button class="post-action ${liked?'liked':''}" id="modal-like-btn" onclick="toggleLike('${postId}');this.classList.toggle('liked');this.innerHTML='<i class=\\'fa fa-heart\\'></i> '+(parseInt(this.textContent.trim())||0)+(this.classList.contains('liked')?1:-1)">
+        <i class="fa${liked?' fa-heart':'-regular fa-heart'}"></i> ${p.likes||0}
+      </button>
+      <button class="post-action" onclick="toggleBookmark('${postId}');toast(bookmarksList['${postId}']?'🔖 Disimpan!':'Dihapus dari tersimpan','success')">
+        <i class="fa${bookmarked?' fa-bookmark':'-regular fa-bookmark'}"></i> ${bookmarked?'Tersimpan':'Simpan'}
+      </button>
+      <button class="post-action" onclick="sharePost('${postId}','${(p.title||'').replace(/'/g,"\\'")}')"><i class="fa fa-share-nodes"></i> Bagikan</button>
+      <button class="post-action" onclick="openProfileById('${p.authorId}')"><i class="fa fa-user"></i> Profil</button>
+    </div>
+    <div class="modal-section-title" id="comments-title">💬 Komentar (<span id="comment-count">${p.comments||0}</span>)</div>
+    <div class="comment-box">
+      <div class="comment-box-top">
+        <div class="comment-avatar">${currentUser?.photoURL?`<img src="${currentUser.photoURL}"/>`:`<span>${initials(currentUser?.displayName||'U')}</span>`}</div>
+        <textarea class="comment-input" id="comment-input-${postId}" placeholder="Tulis komentar kamu..."></textarea>
+      </div>
+      <div class="comment-box-bottom">
+        <button class="btn-sm btn-sm-ghost" onclick="document.getElementById('comment-input-${postId}').value=''">Batal</button>
+        <button class="btn-sm btn-sm-primary" onclick="submitComment('${postId}')">Kirim 💬</button>
+      </div>
+    </div>
+    <div id="comments-list-${postId}"><div class="loading" style="min-height:80px"><div class="spinner" style="width:24px;height:24px;border-width:2px"></div></div></div>
+  `;
+
+  loadComments(postId);
+};
+
+// ─── COMMENTS ───
+async function loadComments(postId) {
+  const container = document.getElementById(`comments-list-${postId}`);
+  if (!container) return;
+  const snap = await get(ref(db, `comments/${postId}`));
+  if (!snap.exists()) {
+    container.innerHTML = `<div class="empty-state" style="padding:24px"><i class="fa fa-comments"></i><h3>Belum ada komentar</h3><p>Jadilah yang pertama!</p></div>`;
+    return;
+  }
+  const comments = [];
+  snap.forEach(c => comments.push({ id: c.key, ...c.val() }));
+  comments.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  container.innerHTML = comments.map(c => renderComment(c, postId)).join('');
+}
+
+function renderComment(c, postId) {
+  const liked = c.likedBy && c.likedBy[currentUser?.uid];
+  return `
+  <div class="comment" id="comment-${c.id}">
+    <div class="comment-avatar">${c.authorPhoto?`<img src="${c.authorPhoto}"/>`:`<span>${initials(c.authorName)}</span>`}</div>
+    <div class="comment-body">
+      <div class="comment-meta">${c.authorName||'Anonymous'}<span>${timeAgo(c.createdAt)}</span></div>
+      <div class="comment-text">${c.text||''}</div>
+      <div class="comment-actions">
+        <button class="comment-action ${liked?'liked':''}" onclick="likeComment('${postId}','${c.id}',this)">
+          <i class="fa${liked?' fa-heart':'-regular fa-heart'}"></i> ${c.likes||0}
+        </button>
+        <button class="comment-action" onclick="replyToComment('${postId}','${c.id}','${(c.authorName||'').replace(/'/g,"\\'")}')">
+          <i class="fa-regular fa-reply"></i> Balas
+        </button>
+        ${c.authorId === currentUser?.uid ? `<button class="comment-action" onclick="deleteComment('${postId}','${c.id}')" style="color:#f43f5e"><i class="fa fa-trash"></i> Hapus</button>` : ''}
+      </div>
+      ${c.replies ? `<div class="comment-replies">${Object.values(c.replies).map(r=>renderReply(r,postId,c.id)).join('')}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderReply(r, postId, commentId) {
+  return `
+  <div class="comment" style="margin-bottom:10px">
+    <div class="comment-avatar" style="width:28px;height:28px">${r.authorPhoto?`<img src="${r.authorPhoto}"/>`:`<span style="font-size:11px">${initials(r.authorName)}</span>`}</div>
+    <div class="comment-body">
+      <div class="comment-meta">${r.authorName||'Anonymous'}<span>${timeAgo(r.createdAt)}</span></div>
+      <div class="comment-text"><span style="color:var(--purple-1);font-weight:600">@${r.replyTo}</span> ${r.text||''}</div>
+    </div>
+  </div>`;
+}
+
+window.submitComment = async function(postId) {
+  if (!currentUser) return;
+  const input = document.getElementById(`comment-input-${postId}`);
+  const text = input?.value.trim();
+  if (!text) return;
+  input.value = '';
+  const commentData = {
+    text, postId,
+    authorId: currentUser.uid,
+    authorName: currentUser.displayName || 'Anonymous',
+    authorPhoto: currentUser.photoURL || '',
+    createdAt: Date.now(),
+    likes: 0,
+  };
+  const cRef = await push(ref(db, `comments/${postId}`), commentData);
+  await update(ref(db, `posts/${postId}`), { comments: (allPosts[postId]?.comments||0) + 1 });
+  const post = allPosts[postId];
+  if (post?.authorId && post.authorId !== currentUser.uid) {
+    await addNotification(post.authorId, { type:'comment', fromUid: currentUser.uid, fromName: currentUser.displayName, postId, postTitle: post.title });
+  }
+  loadComments(postId);
+  toast('Komentar terkirim! 💬', 'success');
+};
+
+window.likeComment = async function(postId, commentId, btn) {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const snap = await get(ref(db, `comments/${postId}/${commentId}`));
+  if (!snap.exists()) return;
+  const c = snap.val();
+  const liked = c.likedBy && c.likedBy[uid];
+  await update(ref(db, `comments/${postId}/${commentId}`), {
+    [`likedBy/${uid}`]: liked ? null : true,
+    likes: (c.likes||0) + (liked ? -1 : 1),
+  });
+  btn.classList.toggle('liked');
+};
+
+window.deleteComment = async function(postId, commentId) {
+  if (!confirm('Hapus komentar?')) return;
+  await remove(ref(db, `comments/${postId}/${commentId}`));
+  await update(ref(db, `posts/${postId}`), { comments: Math.max(0, (allPosts[postId]?.comments||1)-1) });
+  loadComments(postId);
+  toast('Komentar dihapus', 'success');
+};
+
+window.replyToComment = function(postId, commentId, authorName) {
+  const input = document.getElementById(`comment-input-${postId}`);
+  if (input) { input.value = `@${authorName} `; input.focus(); }
+};
+
+// ─── NEW POST ───
+window.openNewPostModal = function() {
+  document.getElementById('new-post-modal').classList.add('show');
+  document.getElementById('np-title').focus();
+};
+
+window.submitPost = async function() {
+  if (!currentUser) return;
+  const title = document.getElementById('np-title').value.trim();
+  const body = document.getElementById('np-body').value.trim();
+  const category = document.getElementById('np-category').value;
+  const tags = document.getElementById('np-tags').value.trim();
+  const pinned = document.getElementById('np-pin').checked;
+  if (!title) { toast('Judul tidak boleh kosong!', 'error'); return; }
+  const postData = {
+    title, body, category, tags, pinned,
+    authorId: currentUser.uid,
+    authorName: currentUser.displayName || 'Anonymous',
+    authorPhoto: currentUser.photoURL || '',
+    createdAt: Date.now(),
+    likes: 0, comments: 0,
+  };
+  await push(ref(db, 'posts'), postData);
+  await update(ref(db, `users/${currentUser.uid}`), { postCount: (userProfile.postCount||0) + 1 });
+  userProfile.postCount = (userProfile.postCount||0) + 1;
+  document.getElementById('np-title').value = '';
+  document.getElementById('np-body').value = '';
+  document.getElementById('np-category').value = '';
+  document.getElementById('np-tags').value = '';
+  document.getElementById('np-pin').checked = false;
+  closeModal('new-post-modal');
+  toast('Post berhasil dibuat! 🚀', 'success');
+};
+
+window.insertMarkdown = function(before, after) {
+  const ta = document.getElementById('np-body');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const sel = ta.value.substring(start, end);
+  ta.value = ta.value.substring(0, start) + before + sel + after + ta.value.substring(end);
+  ta.focus();
+};
+
+// ─── FILTER ───
+window.setFilter = function(f) {
+  currentFilter = f;
+  categoryFilter = null;
+  document.querySelectorAll('.feed-filter').forEach(b => b.classList.remove('active'));
+  document.getElementById(`filter-${f}`)?.classList.add('active');
+  renderPosts();
+};
+
+window.filterByCategory = function(cat) {
+  categoryFilter = cat;
+  document.getElementById('feed-title').textContent = `${getCatEmoji(cat)} ${cat}`;
+  showPage('home');
+  renderPosts();
+};
+
+// ─── PAGES ───
+window.showPage = function(page) {
+  currentPage = page;
+  document.querySelectorAll('[id^=page-]').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+  document.getElementById(`page-${page}`)?.classList.remove('hidden');
+  document.getElementById(`nav-${page}`)?.classList.add('active');
+
+  if (page === 'home') {
+    document.getElementById('feed-title').textContent = 'Beranda';
+    categoryFilter = null;
+    renderPosts();
+  }
+  if (page === 'trending') renderTrending();
+  if (page === 'categories') renderCategories();
+  if (page === 'bookmarks') renderBookmarks();
+  if (page === 'following') renderFollowing();
+};
+
+function renderTrending() {
+  const container = document.getElementById('trending-container');
+  const posts = Object.values(allPosts).sort((a,b)=>((b.likes||0)+(b.comments||0)*2)-((a.likes||0)+(a.comments||0)*2)).slice(0,20);
+  if (!posts.length) { container.innerHTML = `<div class="empty-state"><i class="fa fa-fire"></i><h3>Belum ada trending</h3></div>`; return; }
+  container.innerHTML = posts.map(p => renderPostCard(p)).join('');
+}
+
+function renderCategories() {
+  const cats = [
+    {name:'Teknologi',emoji:'💻',color:'#818cf8',desc:'Diskusi seputar teknologi & programming'},
+    {name:'Gaming',emoji:'🎮',color:'#a855f7',desc:'Game, esports, & review'},
+    {name:'Olahraga',emoji:'⚽',color:'#22c55e',desc:'Berita & diskusi olahraga'},
+    {name:'Hiburan',emoji:'🎬',color:'#f59e0b',desc:'Film, TV, & budaya pop'},
+    {name:'Berita',emoji:'📰',color:'#ec4899',desc:'Berita terkini'},
+    {name:'Sains',emoji:'🔬',color:'#06b6d4',desc:'Ilmu pengetahuan'},
+    {name:'Musik',emoji:'🎵',color:'#f97316',desc:'Musik, artis, & konser'},
+    {name:'Kuliner',emoji:'🍜',color:'#ef4444',desc:'Makanan, resep, & restoran'},
+    {name:'Travel',emoji:'✈️',color:'#14b8a6',desc:'Wisata & destinasi'},
+    {name:'Umum',emoji:'💬',color:'#8b5cf6',desc:'Diskusi umum'},
+  ];
+  const counts = {};
+  Object.values(allPosts).forEach(p => { counts[p.category] = (counts[p.category]||0) + 1; });
+
+  document.getElementById('categories-grid').innerHTML = cats.map(c => `
+    <div class="cat-card" onclick="filterByCategory('${c.name}');showPage('home')">
+      <div class="cat-card-icon">${c.emoji}</div>
+      <div class="cat-card-name" style="color:${c.color}">${c.name}</div>
+      <div class="cat-card-desc">${c.desc}</div>
+      <div class="cat-card-meta">
+        <span><i class="fa fa-file-lines" style="color:${c.color}"></i> ${counts[c.name]||0} post</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderBookmarks() {
+  const container = document.getElementById('bookmarks-container');
+  const ids = Object.keys(bookmarksList);
+  if (!ids.length) { container.innerHTML = `<div class="empty-state"><i class="fa fa-bookmark"></i><h3>Belum ada tersimpan</h3><p>Simpan post menarik untuk dibaca nanti</p></div>`; return; }
+  const posts = ids.map(id => allPosts[id]).filter(Boolean);
+  container.innerHTML = posts.map(p => renderPostCard(p)).join('');
+}
+
+function renderFollowing() {
+  const container = document.getElementById('following-container');
+  const fIds = Object.keys(followingList);
+  if (!fIds.length) { container.innerHTML = `<div class="empty-state"><i class="fa fa-user-group"></i><h3>Belum mengikuti siapapun</h3><p>Follow pengguna untuk melihat postnya di sini</p></div>`; return; }
+  const posts = Object.values(allPosts).filter(p => fIds.includes(p.authorId)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  if (!posts.length) { container.innerHTML = `<div class="empty-state"><i class="fa fa-rss"></i><h3>Tidak ada post terbaru</h3></div>`; return; }
+  container.innerHTML = posts.map(p => renderPostCard(p)).join('');
+}
+
+// ─── TRENDING TAGS ───
+function loadTrendingTags() {
+  const widget = document.getElementById('trending-tags-widget');
+  const tagCounts = {};
+  Object.values(allPosts).forEach(p => {
+    if (p.tags) p.tags.split(',').forEach(t => { const k=t.trim(); if(k) tagCounts[k]=(tagCounts[k]||0)+1; });
+    if (p.category) tagCounts[p.category] = (tagCounts[p.category]||0) + 2;
+  });
+  const sorted = Object.entries(tagCounts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if (!sorted.length) { widget.innerHTML = '<p style="font-size:12px;color:var(--text-4);text-align:center;padding:10px">Belum ada data trending</p>'; return; }
+  widget.innerHTML = sorted.map(([tag,count],i) => `
+    <div class="trend-item" onclick="filterByCategory('${tag}');showPage('home')">
+      <div class="trend-num">${i+1}</div>
+      <div class="trend-info">
+        <div class="trend-tag">#${tag}</div>
+        <div class="trend-count">${count} diskusi</div>
+      </div>
+      <div class="trend-up"><i class="fa fa-arrow-trend-up"></i></div>
+    </div>`).join('');
+}
+
+// ─── SUGGESTED USERS ───
+async function loadSuggestedUsers() {
+  const widget = document.getElementById('suggested-users-widget');
+  try {
+    const snap = await get(ref(db, 'users'));
+    if (!snap.exists()) { widget.innerHTML = '<p style="font-size:12px;color:var(--text-4);text-align:center;padding:10px">Belum ada pengguna lain</p>'; return; }
+    const users = [];
+    snap.forEach(c => { if (c.key !== currentUser?.uid) users.push({ uid: c.key, ...c.val() }); });
+    const show = users.slice(0, 4);
+    widget.innerHTML = show.map(u => `
+      <div class="user-suggest">
+        <div class="user-sug-avatar">${u.photoURL?`<img src="${u.photoURL}"/>`:`<span>${initials(u.displayName||'U')}</span>`}</div>
+        <div class="user-sug-info">
+          <div class="user-sug-name">${u.displayName||'Fomuers'}</div>
+          <div class="user-sug-handle">${u.postCount||0} post</div>
+        </div>
+        <button class="btn-follow-sm ${followingList[u.uid]?'following':''}" onclick="toggleFollow('${u.uid}','${(u.displayName||'').replace(/'/g,"\\'")}',this)">
+          ${followingList[u.uid]?'Mengikuti':'Ikuti'}
+        </button>
+      </div>`).join('');
+  } catch(e) { widget.innerHTML = ''; }
+}
+
+// ─── FOLLOW ───
+window.toggleFollow = async function(uid, name, btn) {
+  if (!currentUser || uid === currentUser.uid) return;
+  const isFollowing = followingList[uid];
+  if (isFollowing) {
+    delete followingList[uid];
+    await remove(ref(db, `following/${currentUser.uid}/${uid}`));
+    toast(`Berhenti mengikuti ${name}`);
+  } else {
+    followingList[uid] = true;
+    await set(ref(db, `following/${currentUser.uid}/${uid}`), { followedAt: Date.now() });
+    await addNotification(uid, { type:'follow', fromUid: currentUser.uid, fromName: currentUser.displayName });
+    toast(`✅ Mengikuti ${name}!`, 'success');
+  }
+  if (btn) { btn.textContent = followingList[uid] ? 'Mengikuti' : 'Ikuti'; btn.classList.toggle('following', !!followingList[uid]); }
+};
+
+// ─── MY STATS ───
+async function loadMyStats() {
+  if (!currentUser) return;
+  try {
+    const snap = await get(ref(db, `users/${currentUser.uid}`));
+    const u = snap.val() || {};
+    let totalLikes = 0, myPosts = 0;
+    Object.values(allPosts).forEach(p => { if(p.authorId===currentUser.uid) { myPosts++; totalLikes += p.likes||0; } });
+    document.getElementById('stat-posts').textContent = myPosts;
+    document.getElementById('stat-likes').textContent = totalLikes;
+    document.getElementById('stat-comments').textContent = u.commentsCount || 0;
+
+    const fSnap = await get(ref(db, `users/${currentUser.uid}/followers`));
+    document.getElementById('stat-followers').textContent = fSnap.val() || 0;
+  } catch(e) {}
+}
+
+// ─── NOTIFICATIONS ───
+async function loadNotifications() {
+  if (!currentUser) return;
+  const nRef = ref(db, `notifications/${currentUser.uid}`);
+  onValue(nRef, snap => {
+    notifList = [];
+    let unread = 0;
+    if (snap.exists()) {
+      snap.forEach(c => { const n = {id:c.key,...c.val()}; notifList.push(n); if (!n.read) unread++; });
+      notifList.reverse();
+    }
+    const badge = document.getElementById('notif-badge');
+    badge.style.display = unread > 0 ? 'block' : 'none';
+  });
+}
+
+async function addNotification(toUid, data) {
+  if (!toUid) return;
+  await push(ref(db, `notifications/${toUid}`), { ...data, createdAt: Date.now(), read: false });
+}
+
+window.openNotifModal = function() {
+  const modal = document.getElementById('notif-modal');
+  modal.classList.add('show');
+  const list = document.getElementById('notif-list');
+  if (!notifList.length) { list.innerHTML = `<div class="empty-state"><i class="fa fa-bell-slash"></i><h3>Tidak ada notifikasi</h3></div>`; return; }
+  const iconMap = { like:'like fa fa-heart', comment:'comment fa fa-comment', follow:'follow fa fa-user-plus', mention:'mention fa fa-at' };
+  const textMap = {
+    like: (n) => `<strong>${n.fromName||'Seseorang'}</strong> menyukai postmu "${n.postTitle||''}"`,
+    comment: (n) => `<strong>${n.fromName||'Seseorang'}</strong> berkomentar di "${n.postTitle||''}"`,
+    follow: (n) => `<strong>${n.fromName||'Seseorang'}</strong> mulai mengikuti kamu`,
+    mention: (n) => `<strong>${n.fromName||'Seseorang'}</strong> menyebut kamu`,
+  };
+  list.innerHTML = notifList.slice(0, 30).map(n => `
+    <div class="notif-item ${n.read?'':'unread'}" onclick="markNotifRead('${n.id}')">
+      <div class="notif-icon ${n.type||'comment'}"><i class="fa ${n.type==='like'?'fa-heart':n.type==='follow'?'fa-user-plus':n.type==='mention'?'fa-at':'fa-comment'}"></i></div>
+      <div class="notif-body">
+        <div class="notif-text">${(textMap[n.type]||textMap.comment)(n)}</div>
+        <div class="notif-time">${timeAgo(n.createdAt)}</div>
+      </div>
+      ${!n.read ? '<div class="notif-dot"></div>' : ''}
+    </div>`).join('');
+  // mark all as read
+  notifList.forEach(async n => { if (!n.read) await update(ref(db, `notifications/${currentUser.uid}/${n.id}`), { read: true }); });
+  document.getElementById('notif-badge').style.display = 'none';
+};
+
+window.markNotifRead = function(id) {};
+
+// ─── PROFILE ───
+window.openProfileModal = function(uid) { openProfileById(uid || currentUser?.uid); };
+window.openProfileById = async function(uid) {
+  const modal = document.getElementById('profile-modal');
+  const content = document.getElementById('profile-modal-content');
+  modal.classList.add('show');
+  content.innerHTML = `<div class="loading"><div class="spinner"></div></div>`;
+  const snap = await get(ref(db, `users/${uid}`));
+  const u = snap.val() || {};
+  const isMe = uid === currentUser?.uid;
+  const isFollowing = followingList[uid];
+  const userPosts = Object.values(allPosts).filter(p => p.authorId === uid);
+  const totalLikes = userPosts.reduce((s,p)=>s+(p.likes||0),0);
+
+  content.innerHTML = `
+    <div style="padding:32px">
+      <div class="profile-banner"></div>
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar">${u.photoURL?`<img src="${u.photoURL}"/>`:`<span>${initials(u.displayName||'U')}</span>`}</div>
+        <div class="profile-online-dot"></div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">${u.displayName||'Fomuers'}</div>
+        <div class="profile-username">${u.email||''}</div>
+        <div class="profile-bio">${u.bio||'Halo! Saya pengguna Fomu.'}</div>
+        <div class="profile-stats">
+          <div class="profile-stat"><div class="profile-stat-num">${userPosts.length}</div><div class="profile-stat-label">Post</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${totalLikes}</div><div class="profile-stat-label">Likes</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${u.followers||0}</div><div class="profile-stat-label">Followers</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${u.following||0}</div><div class="profile-stat-label">Following</div></div>
+        </div>
+        <div class="profile-btns">
+          ${isMe ? `<button class="btn-follow" onclick="openSettingsModal();closeModal('profile-modal')"><i class="fa fa-gear"></i> Edit Profil</button>`
+          : `<button class="btn-follow" id="profile-follow-btn" onclick="toggleFollow('${uid}','${(u.displayName||'').replace(/'/g,"\\'")}',this)">${isFollowing?'✓ Mengikuti':'Ikuti'}</button>
+             <button class="btn-msg"><i class="fa fa-envelope"></i> Pesan</button>`}
+        </div>
+      </div>
+      <div class="profile-tabs">
+        <button class="profile-tab active">Post</button>
+        <button class="profile-tab">Komentar</button>
+        <button class="profile-tab">Tersimpan</button>
+      </div>
+      <div id="profile-posts">
+        ${userPosts.length > 0 ? userPosts.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,10).map(p => renderPostCard(p)).join('') : `<div class="empty-state"><i class="fa fa-file-circle-xmark"></i><h3>Belum ada post</h3></div>`}
+      </div>
+    </div>`;
+};
+
+// ─── SETTINGS ───
+window.openSettingsModal = function() {
+  document.getElementById('settings-modal').classList.add('show');
+  setSettingsTab('account');
+};
+
+window.setSettingsTab = function(tab) {
+  document.querySelectorAll('.settings-tab').forEach((b,i) => b.classList.remove('active'));
+  const tabs = ['account','privacy','notif','appearance'];
+  const idx = tabs.indexOf(tab);
+  document.querySelectorAll('.settings-tab')[idx]?.classList.add('active');
+  const c = document.getElementById('settings-content');
+  if (tab === 'account') {
+    c.innerHTML = `
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Nama Tampilan</h4><p>${currentUser?.displayName||''}</p></div>
+        <button class="btn-sm btn-sm-ghost" onclick="editDisplayName()">Edit</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Email</h4><p>${currentUser?.email||''}</p></div>
+        <span style="font-size:11px;color:${currentUser?.emailVerified?'#22c55e':'#f59e0b'}">${currentUser?.emailVerified?'✓ Terverifikasi':'⚠ Belum diverifikasi'}</span>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Foto Profil</h4><p>Ubah foto profil kamu</p></div>
+        <button class="btn-sm btn-sm-ghost">Ubah</button>
+      </div>
+      <div class="settings-row" style="border:none;margin-top:8px">
+        <div class="settings-row-info"><h4 style="color:#f43f5e">Hapus Akun</h4><p>Menghapus semua data akun kamu</p></div>
+        <button class="btn-sm" style="background:#f43f5e22;color:#f43f5e;border:1px solid #f43f5e44">Hapus</button>
+      </div>`;
+  } else if (tab === 'privacy') {
+    c.innerHTML = `
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Profil Publik</h4><p>Siapapun bisa melihat profilmu</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Tampilkan Email</h4><p>Email ditampilkan di profil</p></div>
+        <label class="toggle"><input type="checkbox" /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Izinkan Pesan Langsung</h4><p>Terima pesan dari siapapun</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>`;
+  } else if (tab === 'notif') {
+    c.innerHTML = `
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Notifikasi Like</h4><p>Saat post kamu disukai</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Notifikasi Komentar</h4><p>Saat post kamu dikomentari</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Notifikasi Follow</h4><p>Saat ada yang mengikutimu</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>`;
+  } else if (tab === 'appearance') {
+    c.innerHTML = `
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Tema</h4><p>Saat ini: Gelap Ungu</p></div>
+        <span style="font-size:12px;color:var(--purple-1);background:var(--bg-3);padding:6px 12px;border-radius:var(--radius-full)">Dark Purple</span>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Compact Mode</h4><p>Tampilan lebih padat</p></div>
+        <label class="toggle"><input type="checkbox" /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info"><h4>Animasi</h4><p>Efek animasi UI</p></div>
+        <label class="toggle"><input type="checkbox" checked /><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+      </div>`;
+  }
+};
+
+window.editDisplayName = async function() {
+  const name = prompt('Nama baru:', currentUser?.displayName || '');
+  if (name && name.trim()) {
+    await updateProfile(currentUser, { displayName: name.trim() });
+    await update(ref(db, `users/${currentUser.uid}`), { displayName: name.trim() });
+    updateNavUser();
+    toast('Nama berhasil diubah!', 'success');
+    setSettingsTab('account');
+  }
+};
+
+// ─── SEARCH ───
+window.doSearch = function() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const results = document.getElementById('search-results');
+  if (!q) { results.innerHTML = `<div class="empty-state"><i class="fa fa-search"></i><h3>Mulai mengetik untuk mencari</h3></div>`; return; }
+  const posts = Object.values(allPosts).filter(p =>
+    (p.title||'').toLowerCase().includes(q) ||
+    (p.body||'').toLowerCase().includes(q) ||
+    (p.tags||'').toLowerCase().includes(q) ||
+    (p.authorName||'').toLowerCase().includes(q)
+  ).slice(0, 15);
+  if (!posts.length) { results.innerHTML = `<div class="empty-state"><i class="fa fa-search"></i><h3>Tidak ditemukan</h3><p>Coba kata kunci lain</p></div>`; return; }
+  results.innerHTML = posts.map(p => `
+    <div class="search-result-item" onclick="closeModal('search-modal');openPostModal('${p.id}')">
+      <div class="search-result-icon">${getCatEmoji(p.category)||'💬'}</div>
+      <div>
+        <div class="search-result-title">${p.title||'Tanpa Judul'}</div>
+        <div class="search-result-meta">${p.authorName} · ${timeAgo(p.createdAt)} · ${p.likes||0} likes</div>
+      </div>
+    </div>`).join('');
+};
+
+// ─── USER DROPDOWN ───
+window.toggleUserDropdown = function() {
+  const dd = document.getElementById('user-dropdown');
+  dd.classList.toggle('show');
+  if (dd.classList.contains('show')) {
+    const btn = document.getElementById('nav-user-btn');
+    const rect = btn.getBoundingClientRect();
+    dd.style.top = (rect.bottom + 8) + 'px';
+    dd.style.right = (window.innerWidth - rect.right) + 'px';
+  }
+};
+
+document.addEventListener('click', e => {
+  const dd = document.getElementById('user-dropdown');
+  if (!e.target.closest('#nav-user-btn') && !e.target.closest('#user-dropdown')) {
+    dd?.classList.remove('show');
+  }
+});
+
+// ─── MODAL OVERLAY CLICK ───
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
+});
+
+// ─── CAT COUNTS ───
+function updateCatCounts() {
+  const cats = ['Teknologi','Gaming','Olahraga','Hiburan','Berita','Sains'];
+  cats.forEach(cat => {
+    const count = Object.values(allPosts).filter(p => p.category === cat).length;
+    const el = document.getElementById(`cat-count-${cat}`);
+    if (el) el.textContent = count;
+  });
+}
+
+function updateNewPostsCount() {
+  const el = document.getElementById('new-posts-count');
+  if (el) el.textContent = Object.keys(allPosts).length;
+}
+
+// ─── KEYBOARD SHORTCUTS ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openSearchModal(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    if (document.getElementById('new-post-modal').classList.contains('show')) window.submitPost();
+  }
+});
+
+// expose to global
+window.openProfileModal = window.openProfileModal;
+window.openNotifModal = window.openNotifModal;
+window.toggleUserDropdown = window.toggleUserDropdown;
+</script>
+</body>
+</html>
